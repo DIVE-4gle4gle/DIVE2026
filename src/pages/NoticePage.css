@@ -1,0 +1,53 @@
+/* ============================================================
+   뽀글 NoticePage.css
+   — 바오밥매치 index.css의 .page/.notice-* 규칙을 폰트 크기·여백까지
+     그대로 옮기고, green 계열 색상만 우리 브랜드 토큰으로 치환했어요.
+   ============================================================ */
+
+.page{
+  flex:1; padding:var(--page-pad-y) clamp(20px,6vw,90px);
+  max-width:1600px; margin:0 auto; width:100%;
+}
+
+.breadcrumb{display:flex; align-items:center; gap:8px; font-size:var(--fs-xs); color:var(--ink-soft); margin-bottom:90px;}
+.breadcrumb button{font-size:var(--fs-xs); color:var(--ink-soft); font-weight:600; background:none; border:none; padding:0; cursor:pointer; font-family:inherit;}
+.breadcrumb button:hover{color:var(--brand-700);}
+.breadcrumb-sep{color:var(--line);}
+.breadcrumb-current{color:var(--ink); font-weight:700;}
+
+.page-head{margin-bottom:38px;}
+.page-eyebrow{
+  font-size:var(--fs-xs); font-weight:800; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--brand-700); margin-bottom:10px; display:flex; align-items:center; gap:9px;
+}
+.page-title{
+  font-weight:900; font-size:clamp(32px,4.4vw,50px); letter-spacing:-0.02em; color:var(--ink);
+}
+.page-desc{color:var(--ink-soft); margin-top:12px; font-size:var(--fs-lg); max-width:1200px;}
+
+.notice-list{border-top:2px solid var(--brand-800);}
+.notice-item{border-bottom:1px solid var(--line);}
+.notice-head{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  background:none; border:none; cursor:pointer; padding:22px 8px; text-align:left;
+  font:inherit; transition:background 0.14s;
+}
+.notice-head:hover{background:var(--paper-deep);}
+.notice-titlewrap{display:flex; flex-direction:column; gap:6px;}
+.notice-title{font-size:var(--fs-lg); font-weight:700; color:var(--ink);}
+.notice-item.open .notice-title{color:var(--brand-700);}
+.notice-date{font-size:var(--fs-sm); color:var(--ink-soft); font-family:'JetBrains Mono',monospace;}
+.notice-chev{font-size:var(--fs-lg); color:var(--brand-500); transition:transform 0.2s; flex:none;}
+.notice-chev.open{transform:rotate(180deg); color:var(--brand-700);}
+.notice-body{padding:4px 8px 26px;}
+.notice-body p{color:var(--ink-soft); font-size:var(--fs-lg); line-height:1.75; margin-bottom:4px; word-break:keep-all;}
+.notice-body p:last-child{margin-bottom:0;}
+
+.notice-title, .notice-body p{word-break:keep-all;}
+
+@media (max-width:760px){
+  .page{padding:clamp(28px,7vw,48px) 22px;}
+  .page-title{font-size:28px;}
+  .page-desc{font-size:var(--fs-md);}
+  .notice-titlewrap{flex-direction:column; gap:4px;}
+}

@@ -1,0 +1,103 @@
+/* ============================================================
+   해양쓰레기 대작전 — 게임 페이지 스타일
+   * 색상/폰트는 src/styles/tokens.css 전역 변수를 사용해요.
+   ============================================================ */
+
+.trash-page{
+  max-width:640px; margin:0 auto; padding:60px 24px 80px;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+
+.trash-tag{
+  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.16em;
+  color:var(--brand); font-weight:600; text-transform:uppercase;
+}
+
+.trash-btn{
+  appearance:none; border:none; cursor:pointer; font-weight:600; border-radius:99px;
+  padding:15px 28px; font-size:15.5px; transition:transform .15s ease, background .15s ease;
+}
+.trash-btn.primary{background:var(--brand); color:#fff;}
+.trash-btn.primary:hover{background:var(--brand-deep); transform:translateY(-2px);}
+.trash-btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line); margin-top:10px;}
+.trash-btn.ghost:hover{background:var(--paper-deep);}
+
+/* ================= 인트로 ================= */
+.trash-intro{display:flex; flex-direction:column; align-items:center; padding-top:20px;}
+.trash-intro h1{font-size:32px; margin:12px 0 18px; font-family:'Space Grotesk',sans-serif; font-weight:700;}
+.trash-lead{color:var(--ink-soft); line-height:1.75; font-size:15.5px; max-width:440px;}
+.trash-rules{
+  display:flex; flex-direction:column; gap:10px; width:100%; margin:26px 0 32px;
+}
+.trash-rule{
+  display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line);
+  border-radius:14px; padding:14px 18px; font-size:14px; text-align:left;
+}
+.trash-rule span{font-size:20px;}
+
+/* ================= 플레이 화면 ================= */
+.trash-play{width:100%; display:flex; flex-direction:column; align-items:center;}
+.trash-hud{
+  display:flex; gap:14px; width:100%; margin-bottom:14px;
+}
+.trash-hud-item{
+  flex:1; background:var(--ink); color:#fff; border-radius:14px; padding:12px 18px;
+  display:flex; flex-direction:column; align-items:flex-start;
+}
+.trash-hud-item .label{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em; color:rgba(255,255,255,0.6);}
+.trash-hud-item .value{font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700;}
+
+.trash-area{
+  position:relative; width:100%; height:56vh; min-height:380px; max-height:520px;
+  background:linear-gradient(180deg, #BFE3E0 0%, #8FCFC9 55%, #58A6A0 100%);
+  border-radius:22px; overflow:hidden; touch-action:none;
+  box-shadow:var(--shadow-lg); margin-bottom:16px;
+}
+.trash-item{
+  position:absolute; width:52px; height:52px; border-radius:50%;
+  background:rgba(255,255,255,0.85); box-shadow:0 4px 14px rgba(0,0,0,0.18);
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+  cursor:grab; user-select:none; touch-action:none; z-index:2;
+}
+.trash-item:active{cursor:grabbing; transform:scale(1.08);}
+
+.trash-feedback{
+  position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:5;
+  padding:9px 18px; border-radius:99px; font-size:13.5px; font-weight:700; color:#fff;
+  animation:trashFeedbackPop .3s ease;
+}
+.trash-feedback.good{background:var(--brand);}
+.trash-feedback.bad{background:#C23B3B;}
+@keyframes trashFeedbackPop{
+  from{opacity:0; transform:translateX(-50%) translateY(-8px);}
+  to{opacity:1; transform:translateX(-50%) translateY(0);}
+}
+
+.trash-bins{display:flex; gap:14px; width:100%;}
+.trash-bin{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:20px 10px; border-radius:16px; border:2px dashed var(--line);
+  background:var(--surface); transition:border-color .15s ease, background .15s ease;
+}
+.trash-bin.recycle{border-color:var(--brand);}
+.trash-bin.general{border-color:var(--ink-soft);}
+.bin-icon{font-size:28px;}
+.bin-label{font-size:13px; font-weight:600; color:var(--ink-soft);}
+
+/* ================= 결과 화면 ================= */
+.trash-result{display:flex; flex-direction:column; align-items:center; padding-top:30px;}
+.trash-grade-emoji{font-size:56px; margin:14px 0 6px;}
+.trash-result h1{font-size:28px; margin:0 0 10px; font-family:'Space Grotesk',sans-serif; font-weight:700;}
+.trash-score-card{
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:var(--surface); border:1px solid var(--line); border-radius:18px;
+  padding:22px 40px; margin:26px 0;
+}
+.trash-score-card .label{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-faint); letter-spacing:0.1em;}
+.trash-score-card .value{font-family:'Space Grotesk',sans-serif; font-size:34px; font-weight:700; color:var(--brand);}
+.trash-result-actions{display:flex; gap:10px;}
+
+@media (max-width:480px){
+  .trash-page{padding:40px 16px 60px;}
+  .trash-area{height:50vh; min-height:320px;}
+}

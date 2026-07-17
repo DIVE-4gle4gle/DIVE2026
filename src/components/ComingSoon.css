@@ -1,0 +1,17 @@
+/* ============================================================
+   뽀글 ComingSoon.css — 공지사항/사이트소개 등 아직 내용이 없는
+   페이지의 임시 뼈대 스타일. HomePage.css의 .home-section, .section-tag,
+   .section-btn 규칙을 그대로 재사용해요.
+   ============================================================ */
+
+.coming-soon{
+  min-height:calc(100vh - var(--nav-h));
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+}
+.coming-soon h2{margin-top:8px;}
+.coming-soon p{
+  max-width:520px; margin:0 auto 32px; font-size:var(--fs-lg);
+  color:var(--ink-soft); line-height:1.8;
+}
+.coming-soon-btn{width:auto; padding:13px 26px; margin-top:0;}

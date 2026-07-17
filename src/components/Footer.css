@@ -1,0 +1,32 @@
+/* ============================================================
+   뽀글 Footer.css
+   * 참고 레퍼런스(바오밥매치)의 footer 구조/간격을 그대로 따르고
+     배경색만 우리 브랜드 딥블루(--brand-900)로 바꿨어요.
+   ============================================================ */
+
+.site-footer{
+  background:var(--brand-900);
+  color:rgba(255,255,255,0.82);
+  font-size:var(--fs-sm);
+  line-height:1.9;
+}
+.footer-inner{
+  max-width:1600px; margin:0 auto;
+  padding:40px clamp(20px,6vw,90px);
+}
+.footer-info p{margin:0;}
+.footer-info b{color:#fff; font-weight:800;}
+.footer-div{margin:0 10px; color:rgba(255,255,255,0.32);}
+.footer-disclaimer{
+  margin-top:14px; font-size:var(--fs-xs); color:rgba(255,255,255,0.55);
+  word-break:keep-all;
+}
+.footer-copy{
+  margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12);
+  font-family:'JetBrains Mono',monospace; font-size:var(--fs-xs); color:rgba(255,255,255,0.6);
+}
+
+@media (max-width:760px){
+  .footer-div{display:none;}
+  .footer-info p{display:flex; flex-direction:column; gap:3px; line-height:1.6;}
+}
